@@ -10,3 +10,7 @@ override.tf.json
 .terraformrc
 terraform.rc
 *.tfplan
+
+# Test artifacts
+test/go.sum
+test/*.tfplan

@@ -22,6 +22,25 @@ terraform apply "main.tfplan"
 terraform destroy
 ```
 
+## Testing
+
+This project includes comprehensive unit tests using Terratest. The tests validate:
+- Resource group creation with correct name and location
+- Storage account configuration and resource group linking
+- Multiple storage containers created with `for_each`
+- Virtual network, subnet, NIC, and VM creation and linking
+- VM configuration with variables (name, username, password)
+
+To run the tests:
+```bash
+cd test
+./run_tests.sh              # Run all tests
+./run_tests.sh parallel     # Run tests in parallel
+./run_tests.sh specific TestAzureResourceGroup  # Run specific test
+```
+
+For more details, see [test/README.md](test/README.md).
+
 ## References
 
 1. [Terrafrom Apply](https://developer.hashicorp.com/terraform/cli/commands/apply)
